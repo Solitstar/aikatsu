@@ -437,7 +437,7 @@ function App() {
             {activeTab === 'wishlist' ? 'WISHLIST' : activeTab === 'owned' ? 'MY COLLECTION' : 'GOODS COLLECTION'}
           </h2>
           <p className="text-text-secondary text-sm sm:text-base">
-            {activeTab === 'wishlist' ? '你想要的周边都在这里' : activeTab === 'owned' ? '你已拥有的周边收藏' : '正在持续完善中，建议定期刷新页面，以免遗漏更新内容'}
+            {activeTab === 'wishlist' ? '你想要的周边都在这里' : activeTab === 'owned' ? '你已拥有的周边收藏' : '持续完善中/建议定期刷新页面以免遗漏更新内容'}
           </p>
         </div>
 
