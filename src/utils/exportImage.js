@@ -435,14 +435,13 @@ export async function renderShareImageToCanvas({ items, type, totalQuantity, tot
     const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
     const minSum = items.reduce((s, it) => s + (it.wishPriceMin || 0) * (it.wishQuantity || 1), 0);
     const maxSum = items.reduce((s, it) => s + (it.wishPriceMax || 0) * (it.wishQuantity || 1), 0);
-    if (minSum > 0 || maxSum > 0) {
-      stats.push({
-        label: '心理总价',
-        value: maxSum > minSum ? `¥${fmt(minSum)}~${fmt(maxSum)}` : `¥${fmt(minSum || maxSum)}`,
-        price: true,
-        color: '#e11d48',
-      });
-    }
+    // 心愿单始终展示「心理总价」，未填写心理价时显示 ¥0.00
+    stats.push({
+      label: '心理总价',
+      value: maxSum > minSum ? `¥${fmt(minSum)}~${fmt(maxSum)}` : `¥${fmt(minSum || maxSum)}`,
+      price: true,
+      color: '#e11d48',
+    });
   }
   const colW = statsW / stats.length;
   stats.forEach(({ label, value, price, color }, i) => {
