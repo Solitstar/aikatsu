@@ -20,7 +20,7 @@ const TITLE_FIRST_BASELINE = 16;
 const INFO_PAD = 8;
 const CHAR_LINE_GAP = 16; // 标题末行基线 → 角色行基线
 const BADGE_GAP = 14; // 角色行基线 → 价格标签顶部
-const BADGE_H = 22;
+const BADGE_H = 30; // 价格药丸加高，突出价格
 const INFO_BOTTOM_PAD = 8;
 
 // 浏览器画布上限（超过后 toBlob/toDataURL 会失败）
@@ -416,37 +416,52 @@ export async function renderShareImageToCanvas({ items, type, totalQuantity, tot
   // 5. 统计卡片
   const statsW = WIDTH - PADDING * 2;
   const statsY = cy;
-  roundRect(ctx, PADDING, statsY, statsW, 72, 16);
+  const statsH = 78;
+  roundRect(ctx, PADDING, statsY, statsW, statsH, 16);
   ctx.fillStyle = 'rgba(255,255,255,0.9)';
   ctx.fill();
   ctx.strokeStyle = type === 'owned' ? 'rgba(234,179,8,0.15)' : 'rgba(251,113,133,0.15)';
   ctx.lineWidth = 1;
   ctx.stroke();
 
-  // 心愿单不展示「心理总价」，只保留 种类 / 总件数；收藏额外展示「购入总价」
+  // 心愿单展示「心理总价」区间，收藏展示「购入总价」，并用更大更粗的字号突出价格
   const stats = [
     { label: '种类', value: String(items.length) },
     { label: '总件数', value: String(totalQuantity) },
   ];
   if (type === 'owned') {
-    stats.push({ label: '购入总价', value: `¥${totalPrice.toFixed(2)}` });
+    stats.push({ label: '购入总价', value: `¥${totalPrice.toFixed(2)}`, price: true, color: '#b45309' });
+  } else {
+    const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
+    const minSum = items.reduce((s, it) => s + (it.wishPriceMin || 0) * (it.wishQuantity || 1), 0);
+    const maxSum = items.reduce((s, it) => s + (it.wishPriceMax || 0) * (it.wishQuantity || 1), 0);
+    if (minSum > 0 || maxSum > 0) {
+      stats.push({
+        label: '心理总价',
+        value: maxSum > minSum ? `¥${fmt(minSum)}~${fmt(maxSum)}` : `¥${fmt(minSum || maxSum)}`,
+        price: true,
+        color: '#e11d48',
+      });
+    }
   }
   const colW = statsW / stats.length;
-  stats.forEach(({ label, value }, i) => {
+  stats.forEach(({ label, value, price, color }, i) => {
     const cx = PADDING + colW * i + colW / 2;
     ctx.textAlign = 'center';
 
-    // 数值
-    ctx.font = 'bold 18px "Quicksand", "Noto Sans SC", sans-serif';
-    ctx.fillStyle = '#1e293b';
-    ctx.fillText(value, cx, statsY + 28);
+    // 数值：价格单独加大加粗、用主题色强调
+    ctx.font = price
+      ? 'bold 24px "Quicksand", "Noto Sans SC", sans-serif'
+      : 'bold 18px "Quicksand", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = price ? color : '#1e293b';
+    ctx.fillText(value, cx, statsY + 34);
 
     // 标签
     ctx.font = '10px "Quicksand", "Noto Sans SC", sans-serif';
     ctx.fillStyle = 'rgba(0,0,0,0.4)';
-    ctx.fillText(label, cx, statsY + 50);
+    ctx.fillText(label, cx, statsY + 58);
   });
-  cy = statsY + 88;
+  cy = statsY + statsH + 16;
 
   // 6. 商品卡片网格 (5列)
   layout.forEach(({ cards, infoH }) => {
@@ -522,47 +537,51 @@ export async function renderShareImageToCanvas({ items, type, totalQuantity, tot
       const badgeH = BADGE_H;
       const badgeY = infoY + relBadgeY;
 
-      if (type === 'owned') {
-        const priceText = `¥${(item.totalPrice || 0).toFixed(2)}`;
-        ctx.font = 'bold 12px "Quicksand", "Noto Sans SC", sans-serif';
-        const pw = ctx.measureText(priceText).width;
-        const badgeW = Math.ceil(pw) + 18;
+      // 价格药丸：加大字号并自动缩放，保证完整显示又不超出卡片
+      const drawPriceBadge = (text, fill) => {
+        const maxBadgeW = CARD_W - pad * 2;
+        let fontSize = 15;
+        ctx.font = `bold ${fontSize}px "Quicksand", "Noto Sans SC", sans-serif`;
+        let pw = ctx.measureText(text).width;
+        while (pw + 26 > maxBadgeW && fontSize > 10) {
+          fontSize -= 1;
+          ctx.font = `bold ${fontSize}px "Quicksand", "Noto Sans SC", sans-serif`;
+          pw = ctx.measureText(text).width;
+        }
+        const badgeW = Math.min(maxBadgeW, Math.ceil(pw) + 26);
         const badgeX = cx + CARD_W - pad - badgeW;
 
-        // 黄色渐变实心药丸 + 白色价格
-        const g = ctx.createLinearGradient(badgeX, badgeY, badgeX, badgeY + badgeH);
-        g.addColorStop(0, '#fbbf24');
-        g.addColorStop(1, '#f59e0b');
-        roundRect(ctx, badgeX, badgeY, badgeW, badgeH, 11);
-        ctx.fillStyle = g;
+        if (typeof fill === 'function') {
+          const g = ctx.createLinearGradient(badgeX, badgeY, badgeX, badgeY + badgeH);
+          fill(g);
+          ctx.fillStyle = g;
+        } else {
+          ctx.fillStyle = fill;
+        }
+        roundRect(ctx, badgeX, badgeY, badgeW, badgeH, badgeH / 2);
         ctx.fill();
 
         ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
         ctx.fillStyle = '#ffffff';
-        ctx.fillText(priceText, badgeX + badgeW / 2, badgeY + 16);
+        ctx.fillText(text, badgeX + badgeW / 2, badgeY + badgeH / 2 + 1);
+        ctx.textBaseline = 'alphabetic';
         ctx.textAlign = 'left';
+      };
+
+      if (type === 'owned') {
+        drawPriceBadge(`¥${(item.totalPrice || 0).toFixed(2)}`, (g) => {
+          g.addColorStop(0, '#fbbf24');
+          g.addColorStop(1, '#f59e0b');
+        });
       } else {
         // 红色圆角矩形里显示完整的心理价格范围（min~max），不再只显示小计
         const min = item.wishPriceMin || 0;
         const max = item.wishPriceMax || 0;
         const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
-        const priceText = max > 0 ? `¥${fmt(min)}~${fmt(max)}` : `¥${fmt(min)}`;
         // 未填写心理价时不画价格药丸（与卡片保持一致）
         if (min > 0 || max > 0) {
-          ctx.font = 'bold 12px "Quicksand", "Noto Sans SC", sans-serif';
-          const pw = ctx.measureText(priceText).width;
-          const badgeW = Math.ceil(pw) + 18;
-          const badgeX = cx + CARD_W - pad - badgeW;
-
-          // 玫红药丸（与「想要」同款）
-          roundRect(ctx, badgeX, badgeY, badgeW, badgeH, 11);
-          ctx.fillStyle = theme.badge;
-          ctx.fill();
-
-          ctx.textAlign = 'center';
-          ctx.font = 'bold 12px "Quicksand", "Noto Sans SC", sans-serif';
-          ctx.fillStyle = theme.badgeText;
-          ctx.fillText(priceText, badgeX + badgeW / 2, badgeY + 16);
+          drawPriceBadge(max > 0 ? `¥${fmt(min)}~${fmt(max)}` : `¥${fmt(min)}`, theme.badge);
         }
       }
     });
