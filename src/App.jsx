@@ -276,15 +276,6 @@ function App() {
     setStatusRef.current(item.id, nextStatus);
   }, [quickMarkMode]);
 
-  // 当前生效的筛选条件数量（用于「筛选」按钮上的角标）
-  const activeFilterCount = [
-    filterSeries !== '全部',
-    filterChar !== '全部',
-    filterType !== '全部',
-    filterCharCount !== '全部',
-    !!filterProductSeries,
-  ].filter(Boolean).length;
-
   // 文件夹操作
   const currentFolderType = activeTab === 'owned' ? 'owned' : activeTab === 'wishlist' ? 'wish' : null;
 
@@ -527,13 +518,6 @@ function App() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
                   </svg>
                   筛选
-                  {activeFilterCount > 0 && (
-                    <span className={`min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-bold flex items-center justify-center ${
-                      showFilters ? 'bg-white/25 text-white' : 'bg-accent/15 text-accent'
-                    }`}>
-                      {activeFilterCount}
-                    </span>
-                  )}
                   <svg className={`w-3 h-3 transition-transform duration-200 ${showFilters ? 'text-white rotate-180' : 'text-accent/60'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                   </svg>
