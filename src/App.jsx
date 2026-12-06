@@ -490,75 +490,67 @@ function App() {
 
         {activeTab === 'collection' && (
           <>
-            <div className="mb-4 flex flex-wrap items-center gap-2">
+            <div className="mb-4 space-y-2">
               <SearchBar
                 value={searchInput}
                 onChange={setSearchInput}
                 onClear={() => setSearchInput('')}
-                className="flex-1 min-w-[200px]"
               />
 
-              <button
-                onClick={() => setQuickMarkMode(v => !v)}
-                aria-pressed={quickMarkMode}
-                title="开启后点卡片直接切换：无 → 已拥有 → 心愿单 → 无"
-                className={`shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 shadow-sm ${
-                  quickMarkMode
-                    ? 'bg-yellow-400 text-white hover:bg-yellow-500'
-                    : 'bg-card-bg text-text-primary hover:bg-accent/10'
-                }`}
-              >
-                <svg className={`w-4 h-4 ${quickMarkMode ? 'text-white' : 'text-accent/60'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                </svg>
-                快速标记
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setQuickMarkMode(v => !v)}
+                  aria-pressed={quickMarkMode}
+                  title="开启后点卡片直接切换：无 → 已拥有 → 心愿单 → 无"
+                  className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 shadow-sm ${
+                    quickMarkMode
+                      ? 'bg-yellow-400 text-white hover:bg-yellow-500'
+                      : 'bg-card-bg text-text-primary hover:bg-accent/10'
+                  }`}
+                >
+                  <svg className={`w-4 h-4 ${quickMarkMode ? 'text-white' : 'text-accent/60'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  快速标记
+                </button>
 
-              <button
-                onClick={() => setShowFilters(v => !v)}
-                aria-expanded={showFilters}
-                className={`shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 shadow-sm ${
-                  showFilters
-                    ? 'bg-accent text-white hover:bg-accent/90'
-                    : 'bg-card-bg text-text-primary hover:bg-accent/10'
-                }`}
-              >
-                <svg className={`w-4 h-4 ${showFilters ? 'text-white' : 'text-accent/60'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
-                </svg>
-                筛选
-                {activeFilterCount > 0 && (
-                  <span className={`min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-bold flex items-center justify-center ${
-                    showFilters ? 'bg-white/25 text-white' : 'bg-accent/15 text-accent'
-                  }`}>
-                    {activeFilterCount}
-                  </span>
-                )}
-                <svg className={`w-3 h-3 transition-transform duration-200 ${showFilters ? 'text-white rotate-180' : 'text-accent/60'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
+                <button
+                  onClick={() => setShowFilters(v => !v)}
+                  aria-expanded={showFilters}
+                  className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 shadow-sm ${
+                    showFilters
+                      ? 'bg-accent text-white hover:bg-accent/90'
+                      : 'bg-card-bg text-text-primary hover:bg-accent/10'
+                  }`}
+                >
+                  <svg className={`w-4 h-4 ${showFilters ? 'text-white' : 'text-accent/60'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                  </svg>
+                  筛选
+                  {activeFilterCount > 0 && (
+                    <span className={`min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-bold flex items-center justify-center ${
+                      showFilters ? 'bg-white/25 text-white' : 'bg-accent/15 text-accent'
+                    }`}>
+                      {activeFilterCount}
+                    </span>
+                  )}
+                  <svg className={`w-3 h-3 transition-transform duration-200 ${showFilters ? 'text-white rotate-180' : 'text-accent/60'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
 
-              <button
-                onClick={() => setShowSync(true)}
-                title="跨设备同步收藏数据（手机 ↔ 电脑）"
-                className="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 shadow-sm bg-card-bg text-text-primary hover:bg-accent/10"
-              >
-                <svg className="w-4 h-4 text-accent/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-                </svg>
-                同步
-              </button>
-            </div>
-
-            {quickMarkMode && (
-              <div className="mb-4 flex items-start gap-2 px-3 py-2 rounded-xl bg-yellow-50 border border-yellow-200 text-xs sm:text-sm text-yellow-700">
-                <svg className="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <span>快速标记已开启：点击商品卡片循环切换「无 → 已拥有 → 心愿单 → 无」。多版本商品会打开详情让你选择版本。</span>
+                <button
+                  onClick={() => setShowSync(true)}
+                  title="跨设备同步收藏数据（手机 ↔ 电脑）"
+                  className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 shadow-sm bg-card-bg text-text-primary hover:bg-accent/10"
+                >
+                  <svg className="w-4 h-4 text-accent/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                  </svg>
+                  同步
+                </button>
               </div>
-            )}
+            </div>
 
             {showFilters && (
               <FilterBar
