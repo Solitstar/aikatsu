@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useCallback, useDeferredValue } from 'react';
+import { useState, useMemo, useEffect, useCallback, useDeferredValue, useRef } from 'react';
 import { renderShareImageToCanvas, downloadCanvasAsPng } from './utils/exportImage';
 import { useCollection } from './hooks/useCollection';
 import { useVersionCheck } from './hooks/useVersionCheck';
@@ -13,6 +13,7 @@ import ItemModal from './components/ItemModal';
 import SearchBar from './components/SearchBar';
 import CollectionProgress from './components/CollectionProgress';
 import FolderBar from './components/FolderBar';
+import SyncModal from './components/SyncModal';
 
 // 标准化：去掉括号、书名号、空格等符号，用于模糊匹配
 const normalize = (s) => String(s || '').replace(/[\(\)（）\（\）\[\]【】〈〉《》\s\-·\.]+/g, '').toLowerCase();
@@ -69,6 +70,11 @@ function App() {
   // 延迟过滤：输入即时响应，过滤/重渲染在低优先级执行，缓解移动端搜索卡顿
   const searchKeyword = useDeferredValue(searchInput);
   const [showBackTop, setShowBackTop] = useState(false);
+  // 筛选面板默认收起，点「筛选」展开
+  const [showFilters, setShowFilters] = useState(false);
+  // 快速标记：开启后直接点卡片循环切换 无 → 已拥有 → 心愿单 → 无
+  const [quickMarkMode, setQuickMarkMode] = useState(false);
+  const [showSync, setShowSync] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setShowBackTop(window.scrollY > 300);
@@ -219,6 +225,7 @@ function App() {
   const handleTabChange = (tab) => {
     setActiveTab(tab);
     setActiveFolder(null);
+    setQuickMarkMode(false);
     if (tab === 'collection') {
       setFilterStatus('全部');
     } else if (tab === 'owned') {
@@ -248,9 +255,35 @@ function App() {
     setActiveTab('collection');
   }, []);
 
+  // setStatus 每次渲染都是新函数，用 ref 保持 handleCardClick 稳定，避免卡片全量重渲染
+  const setStatusRef = useRef(setStatus);
+  setStatusRef.current = setStatus;
+
   const handleCardClick = useCallback((item) => {
-    setSelectedItem(item);
-  }, []);
+    if (!quickMarkMode) {
+      setSelectedItem(item);
+      return;
+    }
+    // 多版本商品（初版/再贩）需要选择具体版本，快速标记时仍打开详情
+    const imageList = Array.isArray(item.images) ? item.images : [];
+    const isVersioned = imageList.length > 1
+      && imageList.every(img => img && typeof img === 'object' && img.label);
+    if (isVersioned) {
+      setSelectedItem(item);
+      return;
+    }
+    const nextStatus = item.status === 'owned' ? 'wish' : item.status === 'wish' ? null : 'owned';
+    setStatusRef.current(item.id, nextStatus);
+  }, [quickMarkMode]);
+
+  // 当前生效的筛选条件数量（用于「筛选」按钮上的角标）
+  const activeFilterCount = [
+    filterSeries !== '全部',
+    filterChar !== '全部',
+    filterType !== '全部',
+    filterCharCount !== '全部',
+    !!filterProductSeries,
+  ].filter(Boolean).length;
 
   // 文件夹操作
   const currentFolderType = activeTab === 'owned' ? 'owned' : activeTab === 'wishlist' ? 'wish' : null;
@@ -457,25 +490,89 @@ function App() {
 
         {activeTab === 'collection' && (
           <>
-            <div className="mb-6">
+            <div className="mb-4 flex flex-wrap items-center gap-2">
               <SearchBar
                 value={searchInput}
                 onChange={setSearchInput}
                 onClear={() => setSearchInput('')}
+                className="flex-1 min-w-[200px]"
               />
+
+              <button
+                onClick={() => setQuickMarkMode(v => !v)}
+                aria-pressed={quickMarkMode}
+                title="开启后点卡片直接切换：无 → 已拥有 → 心愿单 → 无"
+                className={`shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 shadow-sm ${
+                  quickMarkMode
+                    ? 'bg-yellow-400 text-white hover:bg-yellow-500'
+                    : 'bg-card-bg text-text-primary hover:bg-accent/10'
+                }`}
+              >
+                <svg className={`w-4 h-4 ${quickMarkMode ? 'text-white' : 'text-accent/60'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                快速标记
+              </button>
+
+              <button
+                onClick={() => setShowFilters(v => !v)}
+                aria-expanded={showFilters}
+                className={`shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 shadow-sm ${
+                  showFilters
+                    ? 'bg-accent text-white hover:bg-accent/90'
+                    : 'bg-card-bg text-text-primary hover:bg-accent/10'
+                }`}
+              >
+                <svg className={`w-4 h-4 ${showFilters ? 'text-white' : 'text-accent/60'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                </svg>
+                筛选
+                {activeFilterCount > 0 && (
+                  <span className={`min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-bold flex items-center justify-center ${
+                    showFilters ? 'bg-white/25 text-white' : 'bg-accent/15 text-accent'
+                  }`}>
+                    {activeFilterCount}
+                  </span>
+                )}
+                <svg className={`w-3 h-3 transition-transform duration-200 ${showFilters ? 'text-white rotate-180' : 'text-accent/60'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              <button
+                onClick={() => setShowSync(true)}
+                title="跨设备同步收藏数据（手机 ↔ 电脑）"
+                className="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 shadow-sm bg-card-bg text-text-primary hover:bg-accent/10"
+              >
+                <svg className="w-4 h-4 text-accent/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                </svg>
+                同步
+              </button>
             </div>
 
-            <FilterBar
-              filterSeries={filterSeries}
-              filterChar={filterChar}
-              filterType={filterType}
-              filterCharCount={filterCharCount}
-              onSeriesChange={setFilterSeries}
-              onCharChange={setFilterChar}
-              onTypeChange={setFilterType}
-              onCharCountChange={setFilterCharCount}
-              onReset={handleReset}
-            />
+            {quickMarkMode && (
+              <div className="mb-4 flex items-start gap-2 px-3 py-2 rounded-xl bg-yellow-50 border border-yellow-200 text-xs sm:text-sm text-yellow-700">
+                <svg className="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>快速标记已开启：点击商品卡片循环切换「无 → 已拥有 → 心愿单 → 无」。多版本商品会打开详情让你选择版本。</span>
+              </div>
+            )}
+
+            {showFilters && (
+              <FilterBar
+                filterSeries={filterSeries}
+                filterChar={filterChar}
+                filterType={filterType}
+                filterCharCount={filterCharCount}
+                onSeriesChange={setFilterSeries}
+                onCharChange={setFilterChar}
+                onTypeChange={setFilterType}
+                onCharCountChange={setFilterCharCount}
+                onReset={handleReset}
+              />
+            )}
 
             {filterProductSeries && (
               <div className="mt-3 flex items-center gap-2 text-sm">
@@ -563,7 +660,7 @@ function App() {
           </>
         )}
 
-        <CardGrid items={visibleItems} onCardClick={handleCardClick} onLoadMore={handleLoadMore} hasMore={hasMore} />
+        <CardGrid items={visibleItems} onCardClick={handleCardClick} onLoadMore={handleLoadMore} hasMore={hasMore} quickMarkMode={quickMarkMode} />
 
         <footer className="mt-16 pb-8 text-center">
           <p className="text-text-secondary text-xs sm:text-sm">
@@ -592,6 +689,8 @@ function App() {
         onCreateFolder={(name) => handleCreateFolderForModal(modalFolderType, name)}
         onSeriesClick={handleSeriesClick}
       />
+
+      <SyncModal open={showSync} onClose={() => setShowSync(false)} />
 
       {showBackTop && (
         <button

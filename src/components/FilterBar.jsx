@@ -61,7 +61,7 @@ const SeriesSelect = ({ value, onChange }) => {
         className={selectClass + " w-full text-left relative"}
       >
         <span className="block truncate">{label}</span>
-        <span className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-accent text-sm">
+        <span className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-accent/60 text-sm">
           ▾
         </span>
       </button>
@@ -133,7 +133,7 @@ const FilterBar = ({
     availableCharacters.push('其他');
   }
 
-  const chevronClass = "absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-accent text-sm";
+  const chevronClass = "absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-accent/60 text-sm";
 
   const renderSelect = (label, value, onChange, options, widthClass = "") => (
     <div className={wrapperClass}>

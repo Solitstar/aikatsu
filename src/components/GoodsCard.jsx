@@ -4,7 +4,7 @@ import { formatCharacterDisplay } from '../data/characters';
 import { LOCAL_IMAGES } from '../data/localImages';
 import { withImgurSize, getCardImgSize } from '../utils/imageUrl';
 
-const GoodsCard = ({ item, onClick, priority = false }) => {
+const GoodsCard = ({ item, onClick, priority = false, quickMarkMode = false }) => {
   const [imgLoaded, setImgLoaded] = useState(false);
   const [imgError, setImgError] = useState(false);
   const [fallbackStep, setFallbackStep] = useState(0);
@@ -85,6 +85,7 @@ const GoodsCard = ({ item, onClick, priority = false }) => {
   return (
     <div
       onClick={() => onClick(item)}
+      title={quickMarkMode ? '点击切换标记：无 → 已拥有 → 心愿单 → 无' : undefined}
       className={`
         group relative bg-card-bg rounded-2xl overflow-hidden shadow-card
         cursor-pointer transition-all duration-300 ease-out
@@ -92,6 +93,7 @@ const GoodsCard = ({ item, onClick, priority = false }) => {
         content-visibility-auto contain-intrinsic-size-[auto_280px]
         will-change-transform
         ${getCardBorder()}
+        ${quickMarkMode ? 'ring-1 ring-yellow-400/40 hover:ring-yellow-400/80' : ''}
       `}
     >
       {getStatusBadge()}

@@ -134,12 +134,12 @@ const ItemModal = ({ item, onClose, onToggleStatus, onAddPriceRecord, onRemovePr
     >
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
 
-      <div className="absolute inset-0 overflow-y-auto flex items-start justify-center p-4 sm:items-center">
+      <div className="absolute inset-0 flex items-stretch sm:items-center sm:justify-center sm:p-4">
         <div
-          className="relative w-full min-w-0 max-w-3xl bg-card-bg rounded-3xl shadow-soft overflow-hidden my-8"
+          className="relative w-full min-w-0 max-w-3xl h-[100dvh] sm:h-auto sm:max-h-[92dvh] bg-card-bg sm:rounded-3xl shadow-soft overflow-hidden flex flex-col"
           onClick={(e) => e.stopPropagation()}
         >
-        <div className="bg-accent/10 px-4 py-3 border-b border-accent/20">
+        <div className="flex-shrink-0 bg-accent/10 px-3 py-2 sm:px-4 sm:py-3 border-b border-accent/20 flex items-center gap-3">
           <button
             onClick={onClose}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 text-text-secondary text-sm font-medium hover:bg-white hover:text-text-primary transition-all"
@@ -159,12 +159,15 @@ const ItemModal = ({ item, onClose, onToggleStatus, onAddPriceRecord, onRemovePr
             </svg>
             返回
           </button>
+          <h3 className="hidden sm:block text-base font-bold text-text-primary truncate">
+            {displayName || item.name}
+          </h3>
         </div>
 
-        <div className="p-5 sm:p-8">
-          <div className="flex flex-col sm:flex-row gap-6 sm:gap-8">
+        <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-8">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-8">
             <div className="w-full sm:w-2/5 flex-shrink-0">
-              <div className="aspect-square rounded-2xl overflow-hidden bg-bg-primary/30 shadow-card">
+              <div className="aspect-[4/3] sm:aspect-square max-w-[200px] sm:max-w-none mx-auto rounded-xl sm:rounded-2xl overflow-hidden bg-bg-primary/30 shadow-card">
                 {!imgLoaded && (
                   <div className="w-full h-full animate-pulse bg-gradient-to-b from-gray-200 via-gray-100 to-gray-200" />
                 )}
@@ -239,18 +242,18 @@ const ItemModal = ({ item, onClose, onToggleStatus, onAddPriceRecord, onRemovePr
 
             <div className="flex-1 min-w-0 flex flex-col justify-center">
               {item.subtitle && (
-                <p className="text-sm text-text-secondary font-quick mb-1 break-words">
+                <p className="text-[11px] sm:text-sm text-text-secondary font-quick mb-0.5 sm:mb-1 break-words">
                   {item.subtitle}
                 </p>
               )}
-              <h3 className="text-xl sm:text-2xl font-bold text-text-primary mb-4 break-words">
+              <h3 className="text-base sm:text-2xl font-bold text-text-primary mb-2 sm:mb-4 break-words">
                 {displayName || item.name}
               </h3>
 
               {/* 商品信息 */}
-              <div className="space-y-3 text-sm mb-6">
+              <div className="grid grid-cols-2 sm:flex sm:flex-col gap-x-3 gap-y-1 sm:gap-y-3 text-[12px] sm:text-sm mb-3 sm:mb-6">
                 <div className="flex">
-                  <span className="w-16 text-text-secondary flex-shrink-0">系列</span>
+                  <span className="w-12 sm:w-16 text-text-secondary flex-shrink-0">系列</span>
                   {item.productSeries && item.productSeries.length > 0 ? (
                     <div className="flex flex-wrap gap-x-3 gap-y-1 min-w-0">
                       {item.productSeries.map(s => (
@@ -269,47 +272,47 @@ const ItemModal = ({ item, onClose, onToggleStatus, onAddPriceRecord, onRemovePr
                   )}
                 </div>
                 <div className="flex">
-                  <span className="w-16 text-text-secondary flex-shrink-0">角色</span>
+                  <span className="w-12 sm:w-16 text-text-secondary flex-shrink-0">角色</span>
                   <span className="text-text-primary flex-1 min-w-0 break-words">{formatCharacterDisplay(item.character, item.series)}</span>
                 </div>
                 <div className="flex">
-                  <span className="w-16 text-text-secondary flex-shrink-0">种类</span>
+                  <span className="w-12 sm:w-16 text-text-secondary flex-shrink-0">种类</span>
                   <span className="text-text-primary flex-1 min-w-0 break-words">{splitTypes(item.type).join('/')}</span>
                 </div>
                 <div className="flex">
-                  <span className="w-16 text-text-secondary flex-shrink-0">尺寸</span>
+                  <span className="w-12 sm:w-16 text-text-secondary flex-shrink-0">尺寸</span>
                   <span className="text-text-primary flex-1 min-w-0 whitespace-pre-line break-words">{item.size || '-'}</span>
                 </div>
                 {item.price && (
                   <div className="flex">
-                    <span className="w-16 text-text-secondary flex-shrink-0">价格</span>
+                    <span className="w-12 sm:w-16 text-text-secondary flex-shrink-0">价格</span>
                     <span className="text-text-primary flex-1 min-w-0 whitespace-pre-line break-words">{item.price}</span>
                   </div>
                 )}
                 {item.material && (
                   <div className="flex">
-                    <span className="w-16 text-text-secondary flex-shrink-0">材质</span>
+                    <span className="w-12 sm:w-16 text-text-secondary flex-shrink-0">材质</span>
                     <span className="flex-1 min-w-0 break-words text-text-primary leading-relaxed">{item.material}</span>
                   </div>
                 )}
                 {item.craft && (
                   <div className="flex">
-                    <span className="w-16 text-text-secondary flex-shrink-0">工艺</span>
+                    <span className="w-12 sm:w-16 text-text-secondary flex-shrink-0">工艺</span>
                     <span className="flex-1 min-w-0 break-words text-text-primary leading-relaxed">{item.craft}</span>
                   </div>
                 )}
                 {item.remark && (
-                  <div className="flex">
-                    <span className="w-16 text-text-secondary flex-shrink-0">备注</span>
-                    <span className="text-text-primary leading-relaxed">{item.remark}</span>
+                  <div className="flex min-w-0">
+                    <span className="w-12 sm:w-16 text-text-secondary flex-shrink-0">备注</span>
+                    <span className="text-text-primary leading-relaxed min-w-0 break-words">{item.remark}</span>
                   </div>
                 )}
               </div>
 
-              <div className="flex flex-wrap gap-3 mb-6">
+              <div className="flex flex-wrap gap-2 sm:gap-3 mb-3 sm:mb-6">
                 <button
                   onClick={() => onToggleStatus(item.id, 'owned', selectedVersion)}
-                  className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium text-white transition-all ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-white transition-all ${
                     selectedVersionStatus === 'owned'
                       ? 'bg-yellow-500 shadow-md ring-2 ring-yellow-300'
                       : 'bg-yellow-400 hover:bg-yellow-500'
@@ -322,7 +325,7 @@ const ItemModal = ({ item, onClose, onToggleStatus, onAddPriceRecord, onRemovePr
                 </button>
                 <button
                   onClick={() => onToggleStatus(item.id, 'wish', selectedVersion)}
-                  className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium text-white transition-all ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-white transition-all ${
                     selectedVersionStatus === 'wish'
                       ? 'bg-rose-600 shadow-md ring-2 ring-rose-300'
                       : 'bg-rose-400 hover:bg-rose-500'
@@ -337,7 +340,7 @@ const ItemModal = ({ item, onClose, onToggleStatus, onAddPriceRecord, onRemovePr
 
               {/* 文件夹选择 */}
               {itemType && (
-                <div className="bg-bg-primary/50 rounded-2xl p-4 mb-6">
+                <div className="bg-bg-primary/50 rounded-2xl p-3 sm:p-4 mb-3 sm:mb-6">
                   <p className="text-sm font-semibold text-text-primary mb-2 flex items-center gap-1.5">
                     <svg className="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
@@ -410,7 +413,7 @@ const ItemModal = ({ item, onClose, onToggleStatus, onAddPriceRecord, onRemovePr
               )}
 
               {selectedVersionStatus === 'owned' && (
-                <div className="bg-yellow-50/50 rounded-2xl p-4 mb-6 border border-yellow-100">
+                <div className="bg-yellow-50/50 rounded-2xl p-3 sm:p-4 mb-3 sm:mb-6 border border-yellow-100">
                   <div className="flex items-center justify-between mb-3">
                     <p className="text-sm font-semibold text-yellow-700">购入记录</p>
                     <button
@@ -484,7 +487,7 @@ const ItemModal = ({ item, onClose, onToggleStatus, onAddPriceRecord, onRemovePr
               )}
 
               {selectedVersionStatus === 'wish' && (
-                <div className="bg-rose-50/50 rounded-2xl p-4 mb-6 border border-rose-100">
+                <div className="bg-rose-50/50 rounded-2xl p-3 sm:p-4 mb-3 sm:mb-6 border border-rose-100">
                   <p className="text-sm font-semibold text-rose-600 mb-1">心理价格范围</p>
                   <p className="text-xs text-rose-400/70 mb-3 leading-relaxed">
                     设置你愿意接受的买入价格区间。只填最低价 = 心理单价；填区间 = 最低到最高均可接受。
