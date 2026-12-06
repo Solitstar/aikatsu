@@ -20,7 +20,7 @@ const TITLE_FIRST_BASELINE = 16;
 const INFO_PAD = 8;
 const CHAR_LINE_GAP = 16; // 标题末行基线 → 角色行基线
 const BADGE_GAP = 14; // 角色行基线 → 价格标签顶部
-const BADGE_H = 30; // 价格药丸加高，突出价格
+const BADGE_H = 36; // 价格药丸加高，突出价格
 const INFO_BOTTOM_PAD = 8;
 
 // 浏览器画布上限（超过后 toBlob/toDataURL 会失败）
@@ -369,7 +369,7 @@ export async function renderShareImageToCanvas({ items, type, totalQuantity, tot
   // 2. 计算画布尺寸 (5列卡片网格)
   const ROW_GAP = 14;
   const cardsHeight = layout.reduce((sum, row) => sum + CARD_IMG_H + row.infoH + ROW_GAP, 0);
-  const height = PADDING + 100 + 90 + (cardsHeight + 16) + 50 + PADDING;
+  const height = PADDING + 100 + 98 + (cardsHeight + 16) + 50 + PADDING;
 
   // 商品很多时画布会超出浏览器上限（iOS 超出会导出 0KB 空文件），
   // 按比例降分辨率，保证画布始终在限制内
@@ -416,7 +416,7 @@ export async function renderShareImageToCanvas({ items, type, totalQuantity, tot
   // 5. 统计卡片
   const statsW = WIDTH - PADDING * 2;
   const statsY = cy;
-  const statsH = 78;
+  const statsH = 86;
   roundRect(ctx, PADDING, statsY, statsW, statsH, 16);
   ctx.fillStyle = 'rgba(255,255,255,0.9)';
   ctx.fill();
@@ -449,17 +449,23 @@ export async function renderShareImageToCanvas({ items, type, totalQuantity, tot
     const cx = PADDING + colW * i + colW / 2;
     ctx.textAlign = 'center';
 
-    // 数值：价格单独加大加粗、用主题色强调
-    ctx.font = price
-      ? 'bold 24px "Quicksand", "Noto Sans SC", sans-serif'
-      : 'bold 18px "Quicksand", "Noto Sans SC", sans-serif';
+    // 数值：价格用更大的字号，超长时自动缩小避免溢出
+    let fontSize = price ? 30 : 18;
+    ctx.font = `bold ${fontSize}px "Quicksand", "Noto Sans SC", sans-serif`;
+    if (price) {
+      const maxW = colW - 24;
+      while (ctx.measureText(value).width > maxW && fontSize > 18) {
+        fontSize -= 1;
+        ctx.font = `bold ${fontSize}px "Quicksand", "Noto Sans SC", sans-serif`;
+      }
+    }
     ctx.fillStyle = price ? color : '#1e293b';
-    ctx.fillText(value, cx, statsY + 34);
+    ctx.fillText(value, cx, statsY + 38);
 
     // 标签
     ctx.font = '10px "Quicksand", "Noto Sans SC", sans-serif';
     ctx.fillStyle = 'rgba(0,0,0,0.4)';
-    ctx.fillText(label, cx, statsY + 58);
+    ctx.fillText(label, cx, statsY + 64);
   });
   cy = statsY + statsH + 16;
 
@@ -540,15 +546,15 @@ export async function renderShareImageToCanvas({ items, type, totalQuantity, tot
       // 价格药丸：加大字号并自动缩放，保证完整显示又不超出卡片
       const drawPriceBadge = (text, fill) => {
         const maxBadgeW = CARD_W - pad * 2;
-        let fontSize = 15;
+        let fontSize = 18;
         ctx.font = `bold ${fontSize}px "Quicksand", "Noto Sans SC", sans-serif`;
         let pw = ctx.measureText(text).width;
-        while (pw + 26 > maxBadgeW && fontSize > 10) {
+        while (pw + 30 > maxBadgeW && fontSize > 11) {
           fontSize -= 1;
           ctx.font = `bold ${fontSize}px "Quicksand", "Noto Sans SC", sans-serif`;
           pw = ctx.measureText(text).width;
         }
-        const badgeW = Math.min(maxBadgeW, Math.ceil(pw) + 26);
+        const badgeW = Math.min(maxBadgeW, Math.ceil(pw) + 30);
         const badgeX = cx + CARD_W - pad - badgeW;
 
         if (typeof fill === 'function') {
