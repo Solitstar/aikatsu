@@ -61075,7 +61075,7 @@ id: 4253,
      price: "[初版套装]540円(含税)\n[再贩套装]880円(含税)",
     image: "https://i.imgur.com/FBwd1qr.png",
    images: [
-      { label: '初版', url: 'ttps://i.imgur.com/FBwd1qr.png', name: 'Angely Sugar品牌徽章(初版)' },
+      { label: '初版', url: 'https://i.imgur.com/FBwd1qr.png', name: 'Angely Sugar品牌徽章(初版)' },
       { label: '再贩', url: 'https://i.imgur.com/XH9jB59.png', name: 'Angely Sugar品牌徽章(再贩)' },
     ],
     remark: "两版的版权标的大小和位置不一样",
@@ -138078,7 +138078,7 @@ id: 12768,
     type: "挂画",
   size: "约W420mm×H594mm",
    price: "3,850円(含税)",
-  image: "https://imgur.com/Zc5imtc",  
+  image: "https://i.imgur.com/Zc5imtc.png",
 },{
 id: 12769,
     name: "AMOCAFE万圣节 挂画",
@@ -173121,7 +173121,18 @@ id: 16628,
     price: "[盲抽]300円(含税)", 
     image: "https://i.imgur.com/DoTeWd8.png"
     },
-   
+    {
+id: 16628,
+    name: "10周年Live证件照(星之翼)",
+    productSeries: ["10周年Live","证件照"],
+    subtitle: "アイカツスターズ アイD！ぺたっフォト",
+    character: "双叶亚里亚",
+    type: "相卡",
+    size: "约W32×H42mm",
+    price: "[盲抽]300円(含税)", 
+    image: "https://i.imgur.com/FZkkueK.png"
+    },
+  
    
    
    
