@@ -12883,7 +12883,7 @@ id: 7457,
     type: "贴纸",
     size: "最大约W86×H90mm",
    price: "[盲抽]550円(含税)\n[抱盒]7,700円(含税)",
-  image: "",  
+  image: "https://i.imgur.com/y9sRB26.png",  
 },{
 id: 7458,
     name: "田园/乡村风 贴纸A",
@@ -15644,7 +15644,7 @@ id: 7677,
     type: "色纸",
     size: "约W120×H135mm",
     price: "[盲抽]550円(含税)\n[抱盒]5,500円(含税)",    
-    image: ""
+    image: "https://i.imgur.com/cPzSjk7.png"
     },  {
 id: 7678,
     name: "Round1联动1弹 迷你色纸",
@@ -87337,7 +87337,7 @@ id: 7049,
     type: "立牌",
     size: "[本体]约W60×H156mm\n[底座]约W46×H65mm",
  price: "[套装]5,720円(含税)",
-       image: ""
+       image: "https://i.imgur.com/e4HWysz.png"
   }, {
 id: 7050,
  name: "巨蟹座3d亚克力立牌",
@@ -141005,7 +141005,7 @@ id: 13366,
  character: "星宫莓，雾矢葵，紫吹兰，有栖川乙女，大空明，冰上堇，新条雏姬，一之濑枫，藤堂尤里卡，",
     type: "贴纸",
       remark: "集齐西武线6个车站的全部数字印章兑换即可获得",
-  image: "",  
+  image: "https://i.imgur.com/OwbHZ7q.png",  
 },{
 id: 13046,
   name: "官店印花棒棒糖",
@@ -146840,36 +146840,6 @@ id: 13659,
  price: "[盲抽]500円(含税)",
  material: "紙·鉄·PP",
        image: "https://i.imgur.com/t2QX6HC.png"
-  },{
-id: 13660,
-    name: "2026音乐会 亚克力立牌",
-    productSeries: "2026音乐会",
-    subtitle: " アイカツ！オケカツ アクリルスタン",
-    character: "",
-    type: "立牌",
-    size: "约W60×H130mm以内",
- price: "1,600円(含税)",
-       image: ""
-  },{
-id: 13661,
-    name: "2026音乐会 亚克力立牌",
-    productSeries: "2026音乐会",
-    subtitle: " アイカツ！オケカツ アクリルスタン",
-    character: "",
-    type: "立牌",
-    size: "约W60×H130mm以内",
- price: "1,600円(含税)",
-       image: ""
-  },{
-id: 13662,
-    name: "2026音乐会 亚克力立牌",
-    productSeries: "2026音乐会",
-    subtitle: " アイカツ！オケカツ アクリルスタン",
-    character: "",
-    type: "立牌",
-    size: "约W60×H130mm以内",
- price: "1,600円(含税)",
-       image: ""
   },{
 id: 13663,
     name: "2026音乐会 亚克力立牌",
@@ -163331,7 +163301,7 @@ id: 15587,
     type: "相卡",
         size: "约W89×H127mm",
      remark: "gamers购入特典",
-  image: "",  
+  image: "https://i.imgur.com/brXRRzS.png",  
 },{
 id: 15588,
     name: "オケカツ！2nd Stage",
@@ -167653,26 +167623,6 @@ id: 16040,
    price: "[盲抽]300円(含税)",
   image: "https://i.imgur.com/zqWEmPg.png",  
 },{
-id: 16041,
-    name: "扭蛋卡片亚克力挂件()",
-    productSeries: ["扭蛋","3d"],
-    subtitle: "アイカツ！ だれでもアイドル活動アクリルチャーム3",
- character: "",
-    type: "挂件",
-    size: "约55mm",
-   price: "[盲抽]300円(含税)",
-  image: "",  
-},{
-id: 16042,
-    name: "扭蛋卡片亚克力挂件()",
-    productSeries: ["扭蛋","3d"],
-    subtitle: "アイカツ！ だれでもアイドル活動アクリルチャーム3",
- character: "",
-    type: "挂件",
-    size: "约55mm",
-   price: "[盲抽]300円(含税)",
-  image: "",  
-},{
 id: 16043,
     name: "扭蛋卡片亚克力挂件(哥特)",
     productSeries: ["扭蛋","3d"],
@@ -169523,7 +169473,7 @@ id: 16257,
     type: "徽章",
         size: "直径约57mm",
       price: "[盲抽]550円(含税)\n[抱盒]5,500円(含税)",     
-    image: "blob:https://imgur.com/3f320a6d-fb94-465f-8fd1-dd8c42edf4f7"
+    image: "https://i.imgur.com/kFHUYxR.png"
   },{
 id: 16258,
     name: "Q版抱物徽章",
@@ -169533,7 +169483,7 @@ id: 16258,
     type: "徽章",
         size: "直径约57mm",
       price: "[盲抽]550円(含税)\n[抱盒]5,500円(含税)",     
-    image: "blob:https://imgur.com/3d3c1fa2-ee3a-45c9-b48b-1d1f38880e6f"
+    image: "https://i.imgur.com/JWscHmy.png"
   },{
 id: 16259,
     name: "Q版抱物徽章",
@@ -173122,7 +173072,7 @@ id: 16628,
     image: "https://i.imgur.com/DoTeWd8.png"
     },
     {
-id: 16628,
+id: 16629,
     name: "10周年Live证件照(星之翼)",
     productSeries: ["10周年Live","证件照"],
     subtitle: "アイカツスターズ アイD！ぺたっフォト",
@@ -173131,6 +173081,15 @@ id: 16628,
     size: "约W32×H42mm",
     price: "[盲抽]300円(含税)", 
     image: "https://i.imgur.com/FZkkueK.png"
+    },{
+id: 16630,
+    name: "10周年Live鲷鱼烧双肩包＆指灯套装",
+    productSeries: ["10周年Live","证件照"],
+    subtitle: "アイカツスターズ おめでたいたいショルダーバッグ＆めでたいたいリングライトセット",
+    character: "星代",
+    type: "生活",
+    price: "6,400円(含税)", 
+    image: "https://i.imgur.com/rmSWsnt.png"
     },
   
    
