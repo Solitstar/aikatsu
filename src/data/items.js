@@ -154378,6 +154378,16 @@ id: 14510,
      price: "[套装]1.600円(含税)",
      size: "约W100×H148mm",
   image: "https://i.imgur.com/O6CuFOL.png",  
+},  {
+id: 16631,
+    name: "10周年Live特典明信片",
+    productSeries: ["剧场版《偶像活动Stars ～星之Progress》","10周年Live","剧场版预售票特典"],
+    subtitle: "アイカツスターズ星々のProgress 特典 ポストカード",
+    character: "二阶堂柚子 | 白银莉莉 | 虹野梦 | 七仓小春 | 樱庭劳拉 | 香澄真昼 | 香澄夜空 | 白鸟姬 | 如月翼 | 骑咲礼 | 花园绮罗 | 艾尔莎·福特 | 双叶亚里亚 | 早乙女亚子 | 五十岚望 | 吉良彼方 | 结城昂 | 香澄朝阳 ",
+    type: "明信片",
+     price: "购买剧场版预售票附赠 [套装]1.600円(含税)",
+     size: "约W148×H100mm",
+  image: "https://i.imgur.com/XV3U8jW.png",  
 },      {
 id: 14511,
     name: "剧场版第2弹预售票特典明信片",
@@ -170968,7 +170978,7 @@ id: 16423,
     type: "徽章",
      size: "直径约57mm",
    price: "[盲抽]550円(含税)",
-  image: "https://i.imgur.com/nY4pge4.png",  
+  image: "https://i.imgur.com/XDvBwDs.png",  
 },{
 id: 16424,
     name: "JOYSOUND联动徽章",
@@ -170978,7 +170988,7 @@ id: 16424,
     type: "徽章",
      size: "直径约57mm",
    price: "[盲抽]550円(含税)",
-  image: "https://i.imgur.com/QQqYird.png",  
+  image: "https://i.imgur.com/LEJMoxJ.png",  
 },{
 id: 16425,
     name: "JOYSOUND联动徽章",
@@ -170988,7 +170998,7 @@ id: 16425,
     type: "徽章",
      size: "直径约57mm",
    price: "[盲抽]550円(含税)",
-  image: "https://i.imgur.com/XquJYth.png",  
+  image: "https://i.imgur.com/Zn8cL2f.png",  
 },{
 id: 16426,
     name: "JOYSOUND联动徽章",
@@ -170998,7 +171008,7 @@ id: 16426,
     type: "徽章",
      size: "直径约57mm",
    price: "[盲抽]550円(含税)",
-  image: "https://i.imgur.com/Hm2CIKr.png",  
+  image: "https://i.imgur.com/Lm0nA0Y.png",  
 },{
 id: 16427,
     name: "JOYSOUND联动徽章",
@@ -171008,7 +171018,7 @@ id: 16427,
     type: "徽章",
      size: "直径约57mm",
    price: "[盲抽]550円(含税)",
-  image: "https://i.imgur.com/ViPrMdv.png",  
+  image: "https://i.imgur.com/E13YsnL.png",  
 },{
 id: 16428,
     name: "JOYSOUND联动亚克力立牌",
@@ -171548,7 +171558,7 @@ id: 16480,
   },
    {
 id: 16481,
-    name: "星代剧场版夏威夷温泉度假村联动",
+    name: "星代剧场版夏威夷温泉度假村联动心形徽章",
     productSeries: "夏威夷温泉度假村联动",
     subtitle: "アイカツスターズ！スパリゾートハワイアンズ 缶バッジ ",
     character: "樱庭劳拉",
@@ -171558,7 +171568,7 @@ id: 16481,
     image: "https://i.imgur.com/zbGgOuO.png"
     },{
 id: 16482,
-    name: "星代剧场版夏威夷温泉度假村联动",
+    name: "星代剧场版夏威夷温泉度假村联动心形徽章",
     productSeries: "夏威夷温泉度假村联动",
     subtitle: "アイカツスターズ！スパリゾートハワイアンズ 缶バッジ ",
     character: "虹野梦，樱庭劳拉，白鸟姬",
@@ -171569,7 +171579,7 @@ id: 16482,
     },
    {
 id: 16483,
-    name: "星代剧场版夏威夷温泉度假村联动",
+    name: "星代剧场版夏威夷温泉度假村联动心形徽章",
     productSeries: "夏威夷温泉度假村联动",
     subtitle: "アイカツスターズ！スパリゾートハワイアンズ 缶バッジ ",
     character: "虹野梦",
@@ -171580,7 +171590,7 @@ id: 16483,
     },
    {
 id: 16484,
-    name: "星代剧场版夏威夷温泉度假村联动",
+    name: "星代剧场版夏威夷温泉度假村联动心形徽章",
     productSeries: "夏威夷温泉度假村联动",
     subtitle: "アイカツスターズ！スパリゾートハワイアンズ 缶バッジ ",
     character: "星宫莓",
@@ -171591,7 +171601,7 @@ id: 16484,
     },
    {
 id: 16485,
-    name: "星代剧场版夏威夷温泉度假村联动",
+    name: "星代剧场版夏威夷温泉度假村联动心形徽章",
     productSeries: "夏威夷温泉度假村联动",
     subtitle: "アイカツスターズ！スパリゾートハワイアンズ 缶バッジ ",
     character: "白鸟姬",
@@ -171730,7 +171740,7 @@ id: 16498,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/3vd1Owg.png"
+    image: "https://i.imgur.com/CKAMJeh.png"
     },{
 id: 16499,
     name: "10周年Live闪粉徽章",
@@ -171740,7 +171750,7 @@ id: 16499,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/mWspUy0.png"
+    image: "https://i.imgur.com/7meaFx3.png"
     },{
 id: 16500,
     name: "10周年Live闪粉徽章",
@@ -171750,7 +171760,7 @@ id: 16500,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/MVpnLt6.png"
+    image: "https://i.imgur.com/Z0d2aNk.png"
     },{
 id: 16501,
     name: "10周年Live闪粉徽章",
@@ -171760,7 +171770,7 @@ id: 16501,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/KZLS7Ip.png"
+    image: "https://i.imgur.com/P8JwM1v.png"
     },{
 id: 16502,
     name: "10周年Live闪粉徽章",
@@ -171770,7 +171780,7 @@ id: 16502,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/fuv89pC.png"
+    image: "https://i.imgur.com/bfgDsUg.png"
     },{
 id: 16503,
     name: "10周年Live闪粉徽章",
@@ -171780,7 +171790,7 @@ id: 16503,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/xSreodD.png"
+    image: "https://i.imgur.com/EPPBODg.png"
     },{
 id: 16504,
     name: "10周年Live闪粉徽章",
@@ -171790,7 +171800,7 @@ id: 16504,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/SSwsfkN.png"
+    image: "https://i.imgur.com/4KyU8if.png"
     },{
 id: 16505,
     name: "10周年Live闪粉徽章",
@@ -171800,7 +171810,7 @@ id: 16505,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/cPSxuMP.png"
+    image: "https://i.imgur.com/ijKR7kU.png"
     },{
 id: 16506,
     name: "10周年Live闪粉徽章",
@@ -171810,7 +171820,7 @@ id: 16506,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/1SvmuqH.png"
+    image: "https://i.imgur.com/5QCWYIV.png"
     },{
 id: 16507,
     name: "10周年Live闪粉徽章",
@@ -171820,7 +171830,7 @@ id: 16507,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/YFaOSqd.png"
+    image: "https://i.imgur.com/5jqp18R.png"
     },{
 id: 16508,
     name: "10周年Live闪粉徽章",
@@ -171830,7 +171840,7 @@ id: 16508,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/jD1iWYf.png"
+    image: "https://i.imgur.com/xSgLA71.png"
     },{
 id: 16509,
     name: "10周年Live闪粉徽章",
@@ -171840,7 +171850,7 @@ id: 16509,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/7B4BGos.png"
+    image: "https://i.imgur.com/FgbPnFe.png"
     },{
 id: 16510,
     name: "10周年Live闪粉徽章",
@@ -171850,7 +171860,7 @@ id: 16510,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/EISUeO0.png"
+    image: "https://i.imgur.com/FgbPnFe.png"
     },{
 id: 16511,
     name: "10周年Live闪粉徽章",
@@ -171860,7 +171870,7 @@ id: 16511,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/bexwOOn.png"
+    image: "https://i.imgur.com/4fneRHJ.png"
     },{
 id: 16512,
     name: "10周年Live闪粉徽章",
@@ -171870,7 +171880,7 @@ id: 16512,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/LquaEVY.png"
+    image: "https://i.imgur.com/wiRVw00.png"
     },{
 id: 16513,
     name: "10周年Live闪粉徽章",
@@ -171880,7 +171890,7 @@ id: 16513,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/dN2rGpo.png"
+    image: "https://i.imgur.com/Ns5FnLL.png"
     },{
 id: 16514,
     name: "10周年Live闪粉徽章",
@@ -171890,7 +171900,7 @@ id: 16514,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/lgfe1tY.png"
+    image: "https://i.imgur.com/1NpWNqA.png"
     },{
 id: 16515,
     name: "10周年Live闪粉徽章",
@@ -171900,7 +171910,7 @@ id: 16515,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/i9ZIoKh.png"
+    image: "https://i.imgur.com/uu5RTtn.png"
     },{
 id: 16516,
     name: "10周年Live亚克力立牌",
@@ -172509,7 +172519,7 @@ id: 16573,
     name: "10周年Live应援棒",
     productSeries: "10周年Live",
     subtitle: "アイカツスターズ めでたいたいライト",
-    character: "二阶堂柚子 | 白银莉莉 | 虹野梦 | 七仓小春 | 樱庭劳拉 | 香澄真昼 | 香澄夜空 | 白鸟姬 | 如月翼 | 骑咲礼 | 花园绮罗 | 艾尔莎·福特 | 双叶亚里亚 | 早乙女亚子，五十岚望 | 吉良彼方 | 结城昂 | 香澄朝阳，诸星辉",
+    character: "二阶堂柚子，白银莉莉，虹野梦，七仓小春，樱庭劳拉，香澄真昼，香澄夜空，白鸟姬，如月翼，骑咲礼，花园绮罗，艾尔莎·福特，双叶亚里亚，早乙女亚子，五十岚望，吉良彼方，结城昂，香澄朝阳，诸星辉",
     type: "生活",
     price: "5,200円(含税)", 
     image: "https://i.imgur.com/VFZ6G3X.png"
@@ -172518,7 +172528,7 @@ id: 16574,
     name: "10周年Live挂画",
     productSeries: "10周年Live",
     subtitle: "アイカツスターズ 10th Anniversary タペストリー",
-    character: "二阶堂柚子 | 白银莉莉 | 虹野梦 | 七仓小春 | 樱庭劳拉 | 香澄真昼 | 香澄夜空 | 白鸟姬 | 如月翼 | 骑咲礼 | 花园绮罗 | 艾尔莎·福特 | 双叶亚里亚 | 早乙女亚子，五十岚望 | 吉良彼方 | 结城昂 | 香澄朝阳",
+    character: "二阶堂柚子，白银莉莉，虹野梦，七仓小春，樱庭劳拉，香澄真昼，香澄夜空，白鸟姬，如月翼，骑咲礼，花园绮罗，艾尔莎·福特，双叶亚里亚，早乙女亚子，五十岚望，吉良彼方，结城昂，香澄朝阳",
     type: "挂画",
     size: "B2",
     price: "3,900円(含税)", 
