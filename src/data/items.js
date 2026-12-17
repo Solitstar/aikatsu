@@ -171850,7 +171850,7 @@ id: 16509,
     type: "徽章",
     size: "直径约56mm",
     price: "[盲抽]500円(含税)", 
-    image: "https://i.imgur.com/FgbPnFe.png"
+    image: "https://i.imgur.com/PwCHnrl.png"
     },{
 id: 16510,
     name: "10周年Live闪粉徽章",
