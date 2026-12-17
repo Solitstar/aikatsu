@@ -70,10 +70,12 @@ let _recordIdCounter = Date.now();
 
 const generateRecordId = () => ++_recordIdCounter;
 
-const computeFromRecords = (records) => {
+const computeFromRecords = (records, versionStatuses = {}) => {
   const quantity = records.reduce((sum, r) => sum + (r.quantity || 0), 0);
   const totalPrice = records.reduce((sum, r) => sum + (r.price || 0) * (r.quantity || 0), 0);
-  return { quantity, totalPrice };
+  // 多版本商品：每个已拥有的版本至少算 1 件（两个版本都标记时件数为 2）
+  const ownedVersions = Object.values(versionStatuses || {}).filter(s => s === 'owned').length;
+  return { quantity: Math.max(quantity, ownedVersions), totalPrice };
 };
 
 export const useCollection = () => {
@@ -84,8 +86,8 @@ export const useCollection = () => {
       .map(item => {
       const saved = dataMap[item.id];
       const records = saved?.priceRecords || [];
-      const { quantity, totalPrice } = computeFromRecords(records);
       const versionStatuses = saved?.versionStatuses || {};
+      const { quantity, totalPrice } = computeFromRecords(records, versionStatuses);
       return {
         ...item,
         // 版本级商品状态由 versionStatuses 聚合，普通商品回退到保存的 status
@@ -149,7 +151,7 @@ export const useCollection = () => {
           const records = hasOwned
             ? (item.priceRecords.length > 0 ? item.priceRecords : [{ id: generateRecordId(), price: 0, quantity: 1 }])
             : [];
-          const { quantity, totalPrice } = computeFromRecords(records);
+          const { quantity, totalPrice } = computeFromRecords(records, nextVersionStatuses);
           return {
             ...item,
             status: deriveStatus(nextVersionStatuses),
@@ -163,7 +165,7 @@ export const useCollection = () => {
         const records = status === 'owned'
           ? (item.priceRecords.length > 0 ? item.priceRecords : [{ id: generateRecordId(), price: 0, quantity: 1 }])
           : [];
-        const { quantity, totalPrice } = computeFromRecords(records);
+        const { quantity, totalPrice } = computeFromRecords(records, item.versionStatuses);
         return {
           ...item,
           status,
@@ -181,7 +183,7 @@ export const useCollection = () => {
       prevItems.map(item => {
         if (item.id !== id) return item;
         const records = [...item.priceRecords, { id: generateRecordId(), price: 0, quantity: 1 }];
-        const { quantity, totalPrice } = computeFromRecords(records);
+        const { quantity, totalPrice } = computeFromRecords(records, item.versionStatuses);
         return { ...item, priceRecords: records, quantity, totalPrice };
       })
     );
@@ -192,7 +194,7 @@ export const useCollection = () => {
       prevItems.map(item => {
         if (item.id !== id) return item;
         const records = item.priceRecords.filter(r => r.id !== recordId);
-        const { quantity, totalPrice } = computeFromRecords(records);
+        const { quantity, totalPrice } = computeFromRecords(records, item.versionStatuses);
         // 版本级商品：收藏状态由各版本聚合决定，删除记录不改变版本标记
         const newStatus = item.versionStatuses && Object.keys(item.versionStatuses).length > 0
           ? deriveStatus(item.versionStatuses)
@@ -212,7 +214,7 @@ export const useCollection = () => {
           if (field === 'quantity') return { ...r, quantity: Math.max(0, Math.floor(value || 0)) };
           return r;
         });
-        const { quantity, totalPrice } = computeFromRecords(records);
+        const { quantity, totalPrice } = computeFromRecords(records, item.versionStatuses);
         return { ...item, priceRecords: records, quantity, totalPrice };
       })
     );

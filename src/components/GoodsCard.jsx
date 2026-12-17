@@ -85,6 +85,13 @@ const GoodsCard = ({ item, onClick, priority = false, quickMarkMode = false }) =
       : `¥${fmtPrice(wishPriceMin)}`)
     : null;
 
+  // 多版本商品（初版/再贩）：把已标记的版本都列出来，两个版本都标记时能同时看到
+  const versionMarks = item?.images?.length > 1
+    ? item.images
+      .filter(img => img && img.label && (item.versionStatuses || {})[img.label])
+      .map(img => ({ label: img.label, status: item.versionStatuses[img.label] }))
+    : [];
+
   return (
     <div
       onClick={() => onClick(item)}
@@ -142,6 +149,21 @@ const GoodsCard = ({ item, onClick, priority = false, quickMarkMode = false }) =
         <h3 className="font-medium text-text-primary text-[11px] sm:text-base mb-1 sm:mb-2 truncate leading-tight">
           {displayName}
         </h3>
+        {/* 多版本标记：黄=已拥有，粉=心愿单，两个版本都标记时两个标签同时出现 */}
+        {versionMarks.length > 0 && (
+          <div className="flex flex-wrap gap-0.5 mb-1">
+            {versionMarks.map(v => (
+              <span
+                key={v.label}
+                className={`text-[8px] sm:text-[10px] leading-none px-1 py-0.5 rounded font-bold text-white truncate max-w-full ${
+                  v.status === 'owned' ? 'bg-yellow-400' : 'bg-rose-400'
+                }`}
+              >
+                {v.label}
+              </span>
+            ))}
+          </div>
+        )}
         <div className="flex flex-wrap gap-1 sm:gap-1.5">
           <span className="inline-block text-[9px] sm:text-xs px-1 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-accent/15 text-accent font-medium truncate max-w-full">
             {formatCharacterDisplay(item.character, item.series, { forCardCompact: true })}
