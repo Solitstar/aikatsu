@@ -272,25 +272,15 @@ const buildRecords = (p) => {
   // 3. 没有角色信息（文件夹/帆布袋/餐垫）：保持单条
   return [{
     ...base,
-    character: unknownTags.join('，'),
+    character: unknownTags.join('，') || '其他',
     price: buildPrice(p.variants),
     image: urls[0] || '',
     images: urls.map((url) => ({ url })),
   }];
 };
 
-// 统一图片规格：480×480 正方形、居中、白底、WebP q75，与站内现有本地图一致
-const IMAGE_SIZE = 480;
-const normalizeImage = async (buf) => sharp(buf)
-  .resize({
-    width: IMAGE_SIZE,
-    height: IMAGE_SIZE,
-    fit: 'contain',
-    position: 'center',
-    background: { r: 255, g: 255, b: 255, alpha: 1 },
-  })
-  .webp({ quality: 75 })
-  .toBuffer();
+// 统一图片规格：去掉右上角系列 logo 与底部版权小字，商品居中输出 480×480 白底 WebP
+const { cleanProductImage: normalizeImage } = require('./image-clean.cjs');
 
 const findUrl = (obj) => {
   if (!obj) return null;
