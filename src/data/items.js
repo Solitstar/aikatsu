@@ -173744,7 +173744,7 @@ id: 16674,
     size: "约W100×H148mm",
     material: "纸",
     price: "440円(含税)",
-    image: "",
+    image: "https://i.imgur.com/N9iIu1a.png",
   },
 {
 id: 16675,
@@ -173963,7 +173963,7 @@ id: 16706,
        image: "https://i.imgur.com/ZAqIVWs.png"
   },{
 id: 16707,
-    name: "彩色格纹特典相卡(场贩)(场贩)",
+    name: "彩色格纹特典相卡(场贩)",
     productSeries: "彩色格纹",
     subtitle: "アイカツスターズ！カラフルチェックver.ブロマイド",
     character: "二阶堂柚子",
@@ -174020,7 +174020,7 @@ id: 16712,
      type: "相卡",
     size: "约W127×H89mm",
  remark: "每购买含税满3,300日元的指定商品即可随机获赠1张特典相卡(共6种)",
-       image: ""
+       image: "https://i.imgur.com/9Z88Z1T.png"
   },{
 id: 16713,
     name: "彩色格纹特典相卡(通贩)",
