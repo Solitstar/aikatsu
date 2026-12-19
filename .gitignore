@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# 抓取草稿与本地凭证，不入库
+drafts/
+.env.local
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
