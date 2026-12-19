@@ -194,31 +194,87 @@ const extractField = (html, label) => {
   return m ? clean(m[1]) : '';
 };
 
-const buildItem = (p) => {
+// body_html 里的角色顺序：全6種：ゆめ / ローラ / 小春 … 按出现位置排序
+const charactersFromBody = (html) => {
+  const firstBlock = String(html || '').split('---')[0].replace(/<[^>]+>/g, ' ');
+  return Object.keys(CHAR_MAP)
+    .map((kana) => ({ kana, index: firstBlock.indexOf(kana) }))
+    .filter((x) => x.index >= 0)
+    .sort((a, b) => a.index - b.index)
+    .map((x) => CHAR_MAP[x.kana]);
+};
+
+const sortedImages = (p) => [...(p.images || [])].sort((a, b) => a.position - b.position);
+
+const buildRecords = (p) => {
   const tags = (p.tags || []).filter((t) => !t.startsWith('__') && t !== '公開商品');
-  const characters = [...new Set(tags.map((t) => CHAR_MAP[t]).filter(Boolean))];
   const unknownTags = tags.filter((t) => !CHAR_MAP[t]);
   const versionTag = /【([^】]*)】/.exec(p.title)?.[1] || '';
   const kindCount = /[（(]全(\d+)種[）)]/.exec(p.title)?.[1] || '';
-  const images = (p.images || []).map((img) => img.src);
+  const images = sortedImages(p);
+  const urls = images.map((img) => img.src);
 
-  const item = {
+  const base = {
     name: translateName(p.title),
     productSeries: translateVersion(versionTag) || 'アイカツスターズ！',
     subtitle: clean(p.title),
-    character: characters.join('，') || unknownTags.join('，'),
     type: TYPE_MAP[p.product_type] || '其他',
     size: normalizeSize(extractField(p.body_html, 'サイズ')),
     material: translateMaterial(extractField(p.body_html, '素材')),
-    price: buildPrice(p.variants),
-    image: images[0] || '',
-    images: images.map((url) => ({ url })),
     remark: [kindCount ? `共${kindCount}种` : '', p.published_at ? `${p.published_at.slice(0, 10)} 发售` : '']
       .filter(Boolean).join('；'),
     source: { id: p.id, handle: p.handle, url: `https://shop.anique.jp/products/${p.handle}` },
   };
-  if (unknownTags.length && characters.length) item._unknownTags = unknownTags;
-  return item;
+
+  // 1. 角色可选商品（立牌/贴纸/杯垫/明信片）：variant 标题就是角色，且带对应图片
+  const charVariants = (p.variants || []).filter((v) => CHAR_MAP[v.title]);
+  if (charVariants.length && charVariants.every((v) => v.featured_image)) {
+    return charVariants.map((v) => {
+      const src = images.find((img) => img.position === v.featured_image.position)?.src;
+      return {
+        ...base,
+        character: CHAR_MAP[v.title],
+        price: `${fmtPrice(v.price)}円(含税)`,
+        image: src || '',
+        images: src ? [{ url: src }] : [],
+      };
+    });
+  }
+
+  // 2. 盲抽/抱盒商品：图片顺序为「合影 + 各款式」，角色顺序取自正文
+  // 只有标了「全N種」或按角色售卖的商品才拆分，文件夹/帆布袋这类单一商品保持一条
+  const shouldSplit = Boolean(kindCount) || charVariants.length > 0;
+  const charList = shouldSplit ? [...new Set(
+    charVariants.length
+      ? charVariants.map((v) => CHAR_MAP[v.title])
+      : [...charactersFromBody(p.body_html), ...tags.map((t) => CHAR_MAP[t]).filter(Boolean)],
+  )] : [];
+  if (charList.length) {
+    const designs = urls.slice(1); // 第一张通常是合影
+    const per = Math.max(1, Math.ceil(designs.length / charList.length));
+    // 盲抽商品图片没有角色标注，只能按「合影之后按角色顺序排列」推测，全部标记待核对
+    const uncertain = designs.length !== charList.length || p.variants.some((v) => !CHAR_MAP[v.title]);
+    return charList.map((character, i) => {
+      const assigned = designs.slice(i * per, (i + 1) * per);
+      return {
+        ...base,
+        character,
+        price: buildPrice(p.variants),
+        image: assigned[0] || urls[0] || '',
+        images: assigned.map((url) => ({ url })),
+        ...(uncertain ? { _imageUncertain: true } : {}),
+      };
+    });
+  }
+
+  // 3. 没有角色信息（文件夹/帆布袋/餐垫）：保持单条
+  return [{
+    ...base,
+    character: unknownTags.join('，'),
+    price: buildPrice(p.variants),
+    image: urls[0] || '',
+    images: urls.map((url) => ({ url })),
+  }];
 };
 
 const findUrl = (obj) => {
@@ -267,31 +323,41 @@ const main = async () => {
   console.log(`抓到 ${products.length} 个商品`);
 
   const items = [];
-  for (const p of products) {
-    const item = buildItem(p);
-    if (doUpload) {
-      const uploaded = [];
-      for (let i = 0; i < item.images.length; i++) {
-        const src = item.images[i].url;
-        const res = await fetch(src);
-        if (!res.ok) { console.warn(`  图片下载失败 ${src}`); uploaded.push(src); continue; }
-        const buf = Buffer.from(await res.arrayBuffer());
-        const name = `${p.handle}_${i + 1}.jpg`;
-        try {
-          const url = await uploadImage(buf, name, token, albumId);
-          uploaded.push(url);
-          console.log(`  ↑ ${name}`);
-        } catch (e) {
-          console.warn(`  上传失败 ${name}: ${e.message}`);
-          uploaded.push(src);
-        }
-      }
-      item.image = uploaded[0] || '';
-      item.images = uploaded.map((url) => ({ url }));
+  const uploadedCache = new Map(); // 源图地址 → 图床地址，避免同一张图重复上传
+  const uploadOne = async (src, name) => {
+    if (uploadedCache.has(src)) return uploadedCache.get(src);
+    let finalUrl = src;
+    try {
+      const res = await fetch(src);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const buf = Buffer.from(await res.arrayBuffer());
+      finalUrl = await uploadImage(buf, name, token, albumId);
+      console.log(`  ↑ ${name}`);
+    } catch (e) {
+      console.warn(`  上传失败 ${name}: ${e.message}，保留源链接`);
     }
-    items.push(item);
-    console.log(`· ${item.name} | ${item.type} | ${item.price.replace(/\n/g, ' / ')} | ${item.images.length} 张图`);
+    uploadedCache.set(src, finalUrl);
+    return finalUrl;
+  };
+
+  for (const p of products) {
+    const records = buildRecords(p);
+    for (const record of records) {
+      if (doUpload) {
+        const next = [];
+        for (let i = 0; i < record.images.length; i++) {
+          const src = record.images[i].url;
+          const name = `${p.handle}_${record.character || 'x'}_${i + 1}.jpg`;
+          next.push({ url: await uploadOne(src, name) });
+        }
+        record.image = next[0]?.url || '';
+        record.images = next;
+      }
+      items.push(record);
+    }
+    console.log(`· ${p.title.slice(0, 42)} → ${records.length} 条`);
   }
+  console.log(`共生成 ${items.length} 条记录`);
 
   if (!fs.existsSync(OUT_DIR)) fs.mkdirSync(OUT_DIR, { recursive: true });
   const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
@@ -300,6 +366,7 @@ const main = async () => {
     generatedAt: new Date().toISOString(),
     source: COLLECTION,
     upload: doUpload ? UPLOAD_API : null,
+    productCount: products.length,
     count: items.length,
     items,
   }, null, 2), 'utf8');
