@@ -4,7 +4,8 @@
  * 用法:
  *   node scripts/scrape-anique.cjs                        # 只抓取，图片保留 Shopify CDN 直链
  *   node scripts/scrape-anique.cjs --limit 3              # 只抓前 3 个商品
- *   node scripts/scrape-anique.cjs --upload               # 抓取并把图片上传到图床（需环境变量）
+ *   node scripts/scrape-anique.cjs --save-images          # 把图片统一处理成 480×480 居中 WebP，存到 drafts/images
+ *   node scripts/scrape-anique.cjs --upload               # 处理图片并上传到图床（需环境变量）
  *
  * 上传图床需要的环境变量（不要把 token 写进任何文件或命令行）:
  *   HELIAR_TOKEN      图床 API token
@@ -14,6 +15,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const sharp = require('sharp');
 
 const COLLECTION = 'https://shop.anique.jp/collections/aikatsu';
 const UPLOAD_API = 'https://imgbed.heliar.top/api/upload';
@@ -277,6 +279,19 @@ const buildRecords = (p) => {
   }];
 };
 
+// 统一图片规格：480×480 正方形、居中、白底、WebP q75，与站内现有本地图一致
+const IMAGE_SIZE = 480;
+const normalizeImage = async (buf) => sharp(buf)
+  .resize({
+    width: IMAGE_SIZE,
+    height: IMAGE_SIZE,
+    fit: 'contain',
+    position: 'center',
+    background: { r: 255, g: 255, b: 255, alpha: 1 },
+  })
+  .webp({ quality: 75 })
+  .toBuffer();
+
 const findUrl = (obj) => {
   if (!obj) return null;
   if (typeof obj === 'string') return /^https?:\/\/\S+\.(png|jpe?g|webp|gif|avif)(\?\S*)?$/i.test(obj) ? obj : null;
@@ -292,7 +307,7 @@ const findUrl = (obj) => {
 
 const uploadImage = async (buf, filename, token, albumId) => {
   const form = new FormData();
-  form.append('file', new Blob([buf]), filename);
+  form.append('file', new Blob([buf], { type: 'image/webp' }), filename);
   if (albumId) form.append('albumId', albumId);
   form.append('storage', 'member');
   const res = await fetch(UPLOAD_API, {
@@ -312,29 +327,49 @@ const uploadImage = async (buf, filename, token, albumId) => {
 const main = async () => {
   const limit = parseInt(arg('limit', '0'), 10) || 0;
   const doUpload = hasFlag('upload');
+  const saveImages = hasFlag('save-images') || doUpload;
   const token = process.env.HELIAR_TOKEN;
   const albumId = process.env.HELIAR_ALBUM_ID || arg('album', '');
   if (doUpload && !token) {
     console.error('缺少环境变量 HELIAR_TOKEN，无法上传。');
     process.exit(1);
   }
+  const imagesDir = path.join(OUT_DIR, 'images');
+  if (saveImages && !fs.existsSync(imagesDir)) fs.mkdirSync(imagesDir, { recursive: true });
 
   const products = await fetchProducts(limit);
   console.log(`抓到 ${products.length} 个商品`);
 
   const items = [];
   const uploadedCache = new Map(); // 源图地址 → 图床地址，避免同一张图重复上传
-  const uploadOne = async (src, name) => {
+  const fetchImage = async (src, retries = 2) => {
+    for (let i = 0; i <= retries; i++) {
+      try {
+        const res = await fetch(src);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return Buffer.from(await res.arrayBuffer());
+      } catch (e) {
+        if (i === retries) throw e;
+        await new Promise((r) => setTimeout(r, 800 * (i + 1)));
+      }
+    }
+    return null;
+  };
+
+  const uploadOne = async (src, baseName) => {
     if (uploadedCache.has(src)) return uploadedCache.get(src);
     let finalUrl = src;
     try {
-      const res = await fetch(src);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const buf = Buffer.from(await res.arrayBuffer());
-      finalUrl = await uploadImage(buf, name, token, albumId);
-      console.log(`  ↑ ${name}`);
+      const raw = await fetchImage(src);
+      const buf = await normalizeImage(raw);
+      const file = `${baseName}.webp`;
+      if (saveImages) fs.writeFileSync(path.join(imagesDir, file), buf);
+      if (doUpload) {
+        finalUrl = await uploadImage(buf, file, token, albumId);
+        console.log(`  ↑ ${file}`);
+      }
     } catch (e) {
-      console.warn(`  上传失败 ${name}: ${e.message}，保留源链接`);
+      console.warn(`  处理失败 ${baseName}: ${e.message}，保留源链接`);
     }
     uploadedCache.set(src, finalUrl);
     return finalUrl;
@@ -343,15 +378,17 @@ const main = async () => {
   for (const p of products) {
     const records = buildRecords(p);
     for (const record of records) {
-      if (doUpload) {
+      if (saveImages) {
         const next = [];
         for (let i = 0; i < record.images.length; i++) {
           const src = record.images[i].url;
-          const name = `${p.handle}_${record.character || 'x'}_${i + 1}.jpg`;
-          next.push({ url: await uploadOne(src, name) });
+          const baseName = `${p.handle}_${record.character || 'x'}_${i + 1}`;
+          next.push({ url: await uploadOne(src, baseName) });
         }
-        record.image = next[0]?.url || '';
-        record.images = next;
+        if (doUpload) {
+          record.image = next[0]?.url || '';
+          record.images = next;
+        }
       }
       items.push(record);
     }
